@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+pandas
+openpyxl
+xlrd
+sentence-transformers
+chromadb==1.5.9
+google-genai

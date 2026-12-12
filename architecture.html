@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moroccan Agriculture Assistant — Architecture Système</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 44px 52px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #047857;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      height: 2px;
+      background-color: #047857;
+      margin-bottom: 20px;
+    }
+
+    .diagram-frame {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 24px 24px 18px 24px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .caption {
+      text-align: center;
+      font-style: italic;
+      font-size: 13.5px;
+      color: #334155;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="kicker">SPÉCIFICATION D'ARCHITECTURE LOGICIELLE</div>
+    <h1>Moroccan Agriculture Assistant — Architecture Système</h1>
+    <div class="subtitle">
+      Application Mobile &amp; Web Expo, Backend FastAPI (Uvicorn), Base Vectorielle ChromaDB, Google Gemini &amp; Ragas
+    </div>
+    <div class="divider"></div>
+
+    <div class="diagram-frame">
+      <svg viewBox="0 0 820 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
+          </marker>
+          <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+          </marker>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+          </marker>
+          <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+          </marker>
+        </defs>
+
+        <!-- 1. FRONTEND -->
+        <rect x="20" y="10" width="780" height="88" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+        <text x="36" y="32" font-size="12" font-weight="700" fill="#065f46">
+          1. APPLICATION CLIENTE (REACT NATIVE + EXPO — MOBILE &amp; WEB)
+        </text>
+
+        <rect x="36" y="44" width="365" height="40" rx="5" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="218" y="68" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">
+          App.js (Chat Multi-Conversations &amp; Sidebar)
+        </text>
+
+        <rect x="419" y="44" width="365" height="40" rx="5" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
+        <text x="601" y="68" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">
+          AsyncStorage (Persistance Locale &amp; Historique)
+        </text>
+
+        <!-- Flèche Frontend -> Backend -->
+        <line x1="410" y1="98" x2="410" y2="144" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)" />
+        <rect x="195" y="108" width="430" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="410" y="124" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">
+          HTTP POST /chat | JSON { question, history } (IP Locale :8000)
+        </text>
+
+        <!-- 2. BACKEND FASTAPI -->
+        <rect x="20" y="148" width="780" height="252" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" />
+        <text x="36" y="170" font-size="12" font-weight="700" fill="#0f172a">
+          2. BACKEND PYTHON FASTAPI — SERVEUR UVICORN (0.0.0.0:8000)
+        </text>
+
+        <!-- Colonne gauche Backend : Benchmark & Qualité Ragas -->
+        <rect x="36" y="186" width="340" height="196" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" />
+        <text x="206" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">
+          Évaluation &amp; Benchmark (Ragas)
+        </text>
+        <text x="52" y="236" font-size="11.5" fill="#334155">
+          • eval_rag.py (Script autonome hors flux chat)
+        </text>
+        <text x="52" y="258" font-size="11.5" fill="#334155">
+          • Juge LLM : gemini-3.5-flash-lite + Backoff 429
+        </text>
+        <text x="52" y="280" font-size="11.5" fill="#334155">
+          • Métriques : Faithfulness (1.00), Context Recall (1.00),
+        </text>
+        <text x="62" y="297" font-size="11.5" fill="#334155">
+          Answer Relevancy (0.99), Context Precision (1.00)
+        </text>
+        <text x="52" y="320" font-size="11.5" fill="#334155">
+          • Export des résultats : ragas_benchmark.csv
+        </text>
+
+        <!-- Flèche Ragas -> query_rag_with_context -->
+        <line x1="376" y1="274" x2="414" y2="274" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-amber)" />
+
+        <!-- Colonne droite Backend : Flux RAG -->
+        <rect x="418" y="184" width="366" height="52" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="601" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">
+          main.py (API REST &amp; CORS Middleware)
+        </text>
+        <text x="601" y="224" text-anchor="middle" font-size="11.5" fill="#475569">
+          Validation Pydantic &amp; Gestion des requêtes /chat
+        </text>
+
+        <line x1="601" y1="236" x2="601" y2="254" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)" />
+
+        <rect x="418" y="256" width="366" height="56" rx="5" fill="#ffffff" stroke="#047857" stroke-width="1.4" />
+        <text x="601" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">
+          rag.py (Orchestrateur RAG &amp; Prompting)
+        </text>
+        <text x="601" y="296" text-anchor="middle" font-size="11.5" fill="#475569">
+          query_rag_with_context() — Unités agricoles (qx, têtes, mm)
+        </text>
+
+        <line x1="601" y1="312" x2="601" y2="330" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)" />
+
+        <rect x="418" y="332" width="366" height="52" rx="5" fill="#ffffff" stroke="#047857" stroke-width="1.4" />
+        <text x="601" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">
+          Clients IA &amp; Vector Store (google-genai + chromadb)
+        </text>
+        <text x="601" y="372" text-anchor="middle" font-size="11.5" fill="#475569">
+          Recherche Top-k sémantique + Construction du contexte
+        </text>
+
+        <!-- Flèches Backend -> Couche 3 (ChromaDB & Gemini) -->
+        <line x1="215" y1="400" x2="215" y2="452" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)" />
+        <rect x="55" y="413" width="320" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="215" y="429" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">
+          Query Top-k | Embeddings (gemini-embedding-001)
+        </text>
+
+        <line x1="605" y1="400" x2="605" y2="452" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+        <rect x="435" y="413" width="340" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="605" y="429" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">
+          HTTPS POST | gemini-3.5-flash-lite:generateContent
+        </text>
+
+        <!-- 3A. CHROMADB -->
+        <rect x="20" y="456" width="380" height="86" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+        <text x="210" y="481" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">
+          3A. BASE VECTORIELLE LOCALE (CHROMADB)
+        </text>
+        <text x="210" y="503" text-anchor="middle" font-size="11.5" fill="#1e293b">
+          3 035 documents statistiques agricoles indexés
+        </text>
+        <text x="210" y="522" text-anchor="middle" font-size="11" fill="#475569">
+          Élevage (cheptel) • Productions végétales • Indicateurs sectoriels
+        </text>
+
+        <!-- 3B. API GEMINI -->
+        <rect x="420" y="456" width="380" height="86" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+        <text x="610" y="481" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">
+          3B. API EXTERNE GOOGLE GEMINI (IA GÉNÉRATIVE)
+        </text>
+        <text x="610" y="503" text-anchor="middle" font-size="11.5" fill="#1e293b">
+          Modèles : gemini-3.5-flash-lite &amp; gemini-embedding-001
+        </text>
+        <text x="610" y="522" text-anchor="middle" font-size="11" fill="#475569">
+          Génération ancrée sans hallucination &amp; Vectorisation
+        </text>
+      </svg>
+
+      <div class="caption">
+        Figure 1 — Architecture en couches et flux de communication RAG de bout en bout de Moroccan Agriculture Assistant.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
